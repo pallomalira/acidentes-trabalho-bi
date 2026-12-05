@@ -1,104 +1,125 @@
-# projeto-sad
-📊 Análise de Acidentes de Trabalho (2018-2020)
+# 📊 Acidentes de Trabalho no Brasil — Business Intelligence
 
-Este repositório contém o projeto de análise e visualização de dados sobre Acidentes de Trabalho no Brasil, com foco no período de junho de 2018 a setembro de 2020. O objetivo principal é identificar os principais agentes causadores e as partes do corpo mais atingidas, fornecendo insights valiosos para a prevenção e políticas de segurança do trabalho.
+Projeto de BI desenvolvido na disciplina de **Sistemas de Apoio à Decisão (SAD)** do curso de Sistemas de Informação da UFRPE.
 
-🎯 Objetivo do Projeto
+A partir dos dados públicos da **CAT (Comunicação de Acidente de Trabalho) do INSS**, de julho de 2018 a setembro de 2020 (quase 1 milhão de registros), construí um pipeline ETL no Pentaho, um data warehouse no PostgreSQL em modelo estrela e um dashboard interativo no Power BI.
 
-O projeto visa transformar dados brutos de Comunicações de Acidente de Trabalho (CAT) em informações estratégicas, através de um dashboard interativo (Power BI), para:
+### 🔗 [Acessar o dashboard no Power BI](https://app.powerbi.com/view?r=eyJrIjoiYzk1Yjk5ZjctYjhkMC00OGY4LWExZjMtMTBkOGY3YmU1YjE5IiwidCI6ImE2Zjc0ZWZhLTM2NzQtNDQ5YS1hY2FlLWMwYTIzODYzNzUwNCJ9)
 
-1.Identificar os agentes causadores de acidentes mais frequentes.
+## 🛠️ Tecnologias
 
-2.Mapear as partes do corpo mais vulneráveis.
+![Pentaho](https://img.shields.io/badge/Pentaho_PDI-005C8A?style=for-the-badge)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-336791?style=for-the-badge)
+![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge)
 
-3.Analisar a distribuição dos acidentes por natureza da lesão e tipo de acidente (Típico, Trajeto, Doença).
+## 🎯 Objetivo
 
-4.Fornecer uma base de conhecimento para a elaboração de medidas preventivas e de segurança.
+Transformar os dados brutos da CAT em informação para:
 
-💾 Fonte de Dados
+1. Identificar os agentes causadores de acidentes mais frequentes
+2. Mapear as partes do corpo mais atingidas
+3. Analisar os acidentes por natureza da lesão e tipo de acidente (típico, trajeto e doença)
+4. Servir de base para medidas de prevenção e segurança do trabalho
 
-Os dados utilizados nesta análise são provenientes de uma fonte oficial e pública, garantindo a credibilidade e relevância do estudo:
+## 🔄 Etapas do projeto
 
-•
-Conjunto de Dados: Comunicação de Acidente de Trabalho - CAT [1]
+1. **Extração:** arquivos trimestrais da CAT baixados do portal dados.gov.br
+2. **Tratamento e limpeza:** correção e padronização dos arquivos CSV (pasta `ETL/csv corrigido`)
+3. **ETL no Pentaho PDI:** uma transformação para carregar cada dimensão e outra para a tabela fato (arquivos `.ktr`)
+4. **Data warehouse no PostgreSQL:** modelagem dimensional em modelo estrela
+5. **Dashboard no Power BI:** consultas OLAP e filtros por região, estado, cidade e período
 
-•
-Órgão: Instituto Nacional do Seguro Social (INSS)
+## ⭐ Modelo estrela
 
-•
-Link: https://dados.gov.br/dados/conjuntos-dados/inss-comunicacao-de-acidente-de-trabalho-cat1
+```mermaid
+erDiagram
+    fato }o--|| dim_tempo : tempo_sk
+    fato }o--|| dim_empregado : empregado_sk
+    fato }o--|| dim_empresa : empresa_sk
+    fato }o--|| dim_acidente : acidente_sk
 
-🔍 Principais Achados (Key Findings)
+    fato {
+        int tempo_sk FK
+        int empregado_sk FK
+        int empresa_sk FK
+        int acidente_sk FK
+        int registro_ocorrencia
+    }
+    dim_tempo {
+        int id_tempo PK
+        date data
+        int dia
+        int mes
+        int ano
+        int trimestre
+        int semestre
+    }
+    dim_empregado {
+        int id_empregado PK
+        string sexo
+        string cbo_funcao
+        string filiacao_de_segurado
+        string especie_de_beneficio
+    }
+    dim_empresa {
+        int id_empresa PK
+        int cnae_codigo
+        string cnae_categoria
+        string emitente_cat
+        string cidade
+        string estado
+    }
+    dim_acidente {
+        int id_acidente PK
+        string agente_causador
+        string natureza_lesao
+        string obito
+        string tipo_acidente
+        string parte_corpo_atingida
+    }
+```
 
-A análise do período de 2018 a 2020 revelou padrões importantes sobre a ocorrência de acidentes de trabalho no país.
+## 🔍 Principais achados
 
-Agentes Causadores
+**Agentes causadores com mais acidentes**
 
-A identificação dos agentes causadores é fundamental para direcionar ações de segurança. A tabela a seguir lista os 5 principais agentes responsáveis pelo maior número de acidentes, conforme a análise do dashboard:
+| Agente causador | Total de acidentes (aprox.) |
+|:--|--:|
+| Motocicleta | 72.000 |
+| Máquinas | 47.000 |
+| Metal | 47.000 |
+| Veículo | 44.000 |
+| Chão – superfície útil | 40.000 |
 
-Agente Causador
-Total de Acidentes (Aprox.)
-Motocicleta
-72.000
-Máquinas
-47.000
-Metal
-47.000
-Veículo
-44.000
-Chão - Superfície útil
-40.000
+**Partes do corpo mais atingidas**
 
+| Parte do corpo | Total (aprox.) | Percentual |
+|:--|--:|--:|
+| Dedo | 214.000 | 36,59% |
+| Pé (exceto artelhos) | 73.000 | 12,44% |
+| Mão (exceto punho) | 63.000 | 10,79% |
+| Perna | 61.000 | 10,48% |
+| Joelho | 44.000 | 7,54% |
 
+**Outros pontos**
 
-Insight: A alta incidência de acidentes causados por Motocicletas sugere a necessidade de atenção especial aos acidentes de trajeto e a profissões que dependem desse meio de transporte.
+- A maioria dos acidentes acontece durante o próprio trabalho (mais de 3 em cada 4)
+- Cortes e fraturas são as lesões mais comuns
+- Técnicos de enfermagem e trabalhadores de linha de produção estão entre as ocupações com mais acidentes
+- Dois em cada três acidentes envolvem homens, e São Paulo concentra mais de um terço dos registros
+- No período, foram registradas mais de 3 mil mortes
 
-Partes do Corpo Mais Atingidas
+## 📁 Estrutura do repositório
 
-A análise da parte do corpo atingida é crucial para a definição de Equipamentos de Proteção Individual (EPIs) e treinamentos específicos.
+| Arquivo / pasta | Conteúdo |
+|:--|:--|
+| `ETL/` | Transformações do Pentaho (`dim_acidente`, `dim_empregado`, `dim_empresa`, `dim_tempo` e `fato`) |
+| `ETL/csv corrigido/` | Arquivos da CAT já tratados, de jul/2018 a set/2020 |
+| `Base de Dados.sql` | Script do data warehouse no PostgreSQL (tabelas e dados) |
+| `OLAP.pbix` | Dashboard do Power BI |
+| `Projeto_SAD.pdf` e `Projeto_SAD.pptx` | Apresentação do projeto |
 
-Parte do Corpo Atingida
-Total de Acidentes (Aprox.)
-Percentual
-Dedo
-214.000
-36,59%
-Pé (exceto artelhos)
-73.000
-12,44%
-Mão (exceto punho)
-63.000
-10,79%
-Perna
-61.000
-10,48%
-Joelho
-44.000
-7,54%
+## 💾 Fonte de dados
 
-
-
-Insight: As extremidades (mãos e pés) são as partes do corpo mais vulneráveis, indicando a importância do uso correto de luvas e calçados de segurança.
-
-🛠️ Tecnologias Utilizadas
-
-•
-Power BI: Utilizado para a modelagem, tratamento e visualização interativa dos dados.
-
-•
-Linguagem M (Power Query): Para a extração, transformação e carregamento (ETL) dos dados.
-
-•
-DAX: Para a criação de medidas e cálculos personalizados no dashboard.
-
-🧑‍💻 Como Visualizar
-
-O dashboard interativo pode ser acessado através do link fornecido (requer acesso e permissão):
-
-•
-Dashboard Power BI: https://app.powerbi.com/groups/me/reports/b226a94e-ea5c-4b94-9311-dd51a2738edf/d9f9e4cb02a1e0cf78ef?experience=power-bi
-
-📄 Referências
-
-[1]: Comunicação de Acidente de Trabalho - CAT - dados.gov.br [2]: Dashboard de Acidentes de Trabalho - Power BI
-
+[Comunicação de Acidente de Trabalho – CAT (INSS) – dados.gov.br](https://dados.gov.br/dados/conjuntos-dados/inss-comunicacao-de-acidente-de-trabalho-cat1)
