@@ -2,7 +2,7 @@
 
 Projeto de BI desenvolvido na disciplina de **Sistemas de Apoio à Decisão (SAD)** do curso de Sistemas de Informação da UFRPE.
 
-A partir dos dados públicos da **CAT (Comunicação de Acidente de Trabalho) do INSS**, de julho de 2018 a setembro de 2020 (quase 1 milhão de registros), construí um pipeline ETL no Pentaho, um data warehouse no PostgreSQL em modelo estrela e um dashboard interativo no Power BI.
+A partir dos dados públicos da **CAT (Comunicação de Acidente de Trabalho) do INSS**, de julho de 2018 a setembro de 2020 (990.870 registros brutos e cerca de 881 mil após a limpeza), construí um pipeline ETL no Pentaho, um data warehouse no PostgreSQL em modelo estrela e um dashboard interativo no Power BI.
 
 ### 🔗 [Acessar o dashboard no Power BI](https://app.powerbi.com/view?r=eyJrIjoiYzk1Yjk5ZjctYjhkMC00OGY4LWExZjMtMTBkOGY3YmU1YjE5IiwidCI6ImE2Zjc0ZWZhLTM2NzQtNDQ5YS1hY2FlLWMwYTIzODYzNzUwNCJ9)
 
@@ -84,30 +84,30 @@ erDiagram
 
 **Agentes causadores com mais acidentes**
 
-| Agente causador | Total de acidentes (aprox.) |
+| Agente causador | % dos acidentes |
 |:--|--:|
-| Motocicleta | 72.000 |
-| Máquinas | 47.000 |
-| Metal | 47.000 |
-| Veículo | 44.000 |
-| Chão – superfície útil | 40.000 |
+| Máquinas | 8,5% |
+| Motocicleta | 8,1% |
+| Metal | 5,4% |
+| Veículo | 4,9% |
+| Chão – superfície útil | 4,5% |
 
 **Partes do corpo mais atingidas**
 
-| Parte do corpo | Total (aprox.) | Percentual |
-|:--|--:|--:|
-| Dedo | 214.000 | 36,59% |
-| Pé (exceto artelhos) | 73.000 | 12,44% |
-| Mão (exceto punho) | 63.000 | 10,79% |
-| Perna | 61.000 | 10,48% |
-| Joelho | 44.000 | 7,54% |
+| Parte do corpo | % dos acidentes |
+|:--|--:|
+| Dedo | 24,3% |
+| Pé (exceto artelhos) | 8,3% |
+| Mão (exceto punho) | 7,2% |
+| Perna | 7,0% |
+| Joelho | 5,0% |
 
 **Outros pontos**
 
-- A maioria dos acidentes acontece durante o próprio trabalho (mais de 3 em cada 4)
-- Cortes e fraturas são as lesões mais comuns
-- Técnicos de enfermagem e trabalhadores de linha de produção estão entre as ocupações com mais acidentes
-- Dois em cada três acidentes envolvem homens, e São Paulo concentra mais de um terço dos registros
+- A maioria dos acidentes acontece durante o próprio trabalho (77,7% são acidentes típicos)
+- Cortes/lacerações (20,8%) e fraturas (17,3%) são as lesões mais comuns
+- Técnicos de enfermagem (7,2%) e trabalhadores de linha de produção (5,2%) são as ocupações com mais acidentes
+- 69% dos acidentes envolvem homens, e São Paulo concentra 36,6% dos registros
 - No período, foram registradas mais de 3 mil mortes
 
 ## 📁 Estrutura do repositório
